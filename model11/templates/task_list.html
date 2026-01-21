@@ -1,0 +1,48 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+  <h2>{{ page_title }}</h2>
+
+  <p>
+    Привет,
+    <b>{{ user_name|default:"гость" }}</b>!
+  </p>
+
+  <p>Сейчас: {{ now|date:"d.m.Y H:i" }}</p>
+
+  {# include тег #}
+  {% include "tasks/partials/info.html" %}
+
+  <hr>
+
+  {% if tasks %}
+    <p>Всего задач: {{ tasks|length }}</p>
+
+    <ul class="task-list">
+      {% for t in tasks %}
+        <li class="task {% if t.done %}done{% endif %}">
+          {% with title=t.title|lower %}
+            <span class="title">{{ title|truncatechars:25 }}</span>
+          {% endwith %}
+
+          <span class="meta">
+            priority: {{ t.priority }}
+          </span>
+
+          <span class="status">
+            {% if t.done %}
+               done
+            {% else %}
+               in progress
+            {% endif %}
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+
+  {% else %}
+    <p>Нет задач.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; margin: 0; }
+.header { padding: 16px; border-bottom: 1px solid #ddd; }
+.container { padding: 16px; }
+.task-list { list-style: none; padding: 0; }
+.task { padding: 10px; border: 1px solid #eee; margin-bottom: 8px; border-radius: 8px; }
+.task.done { opacity: 0.6; text-decoration: line-through; }
+.title { font-weight: 700; margin-right: 10px; }
+.meta { color: #666; margin-right: 10px; }
+.info { background: #f6f6f6; padding: 10px; border-radius: 8px; }
